@@ -160,7 +160,7 @@ func copyFile(src, dst string) error {
 
 var artFiles = []struct{ src, suffix string }{
 	{"steam/grid.png", "p.png"},
-	{"steam/hero.webp", "_hero.webp"},
+	{"steam/hero.png", "_hero.png"},
 	{"steam/logo.png", "_logo.png"},
 	{"steam/icon.png", "_icon.png"},
 	{"steam/logo.json", ".json"},
@@ -168,7 +168,7 @@ var artFiles = []struct{ src, suffix string }{
 
 // legacyArtSuffixes are files earlier versions wrote. They are removed so a
 // stale still image does not shadow the current artwork.
-var legacyArtSuffixes = []string{"_hero.png"}
+var legacyArtSuffixes = []string{"_hero.webp"}
 
 func removeLegacyArt(grid string, appID uint32) {
 	for _, s := range legacyArtSuffixes {

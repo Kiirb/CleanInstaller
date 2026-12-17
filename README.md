@@ -66,7 +66,7 @@ The manifest workflow fails on the `launcher` entry until the first release exis
 
 ### Steam artwork
 
-The library images live in `assets/steam/` (`grid.png`, `hero.webp` (animated), `logo.png`, `icon.png`, `logo.json`) and are built into the exe.
+The library images live in `assets/steam/` (`grid.png`, `hero.png` (an animated PNG; keep it small, it is embedded in the exe and downloaded on every update), `logo.png`, `icon.png`, `logo.json`) and are built into the exe.
 
 To change them:
 1. Replace the files.
