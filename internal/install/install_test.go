@@ -113,17 +113,16 @@ func TestInstallSteamRunningClosesAndRestarts(t *testing.T) {
 	}
 }
 
-func TestInstallMultipleUsersChoose(t *testing.T) {
+func TestInstallUsesMostRecentUser(t *testing.T) {
 	w := testenv.NewWorld(t, 2, true)
-	w.UI.Chooses = []int{1}
 	w.UI.Confirms = []bool{true}
 	if _, err := run(t, w); err != nil {
 		t.Fatal(err)
 	}
-	if got := w.UI.Options[0]; len(got) != 2 || got[0] != "Alice" || got[1] != "Bob" {
-		t.Fatalf("options %v", got)
+	if len(w.UI.Options) != 0 {
+		t.Fatalf("account picker shown: %v", w.UI.Options)
 	}
-	if len(w.ShortcutNames(w.Users[0])) != 0 || len(w.ShortcutNames(w.Users[1])) != 1 {
+	if len(w.ShortcutNames(w.Users[0])) != 1 || len(w.ShortcutNames(w.Users[1])) != 0 {
 		t.Fatal("shortcut for wrong user")
 	}
 }
@@ -131,7 +130,7 @@ func TestInstallMultipleUsersChoose(t *testing.T) {
 func TestInstallMigratesOld(t *testing.T) {
 	w := testenv.NewWorld(t, 2, true)
 	oldExe := `"` + filepath.Join(w.Game.ModdedDir, "CInstaller.exe") + `"`
-	cfgA := steam.UserConfigDir(w.Root, w.Users[0])
+	cfgA := steam.UserConfigDir(w.Root, w.Users[1])
 	rootA, _ := steam.LoadShortcuts(cfgA)
 	sc := rootA.Child("shortcuts")
 	sc.Children = append(sc.Children,
@@ -146,16 +145,15 @@ func TestInstallMigratesOld(t *testing.T) {
 	testenv.WriteFile(t, filepath.Join(w.Game.ModdedDir, "Among Us.exe"), "game")
 	testenv.WriteFile(t, filepath.Join(w.Game.ModdedDir, "BepInEx", "config", "x.cfg"), "user-setting")
 
-	w.UI.Chooses = []int{1} // install for Bob
 	w.UI.Confirms = []bool{true}
 	out, err := run(t, w)
 	if err != nil || out != Installed {
 		t.Fatalf("%v %v", out, err)
 	}
-	if !strings.Contains(w.UI.Calls[1], "Ersetzt deine alte CInstaller-Installation") {
+	if !strings.Contains(w.UI.Calls[0], "Ersetzt deine alte CInstaller-Installation") {
 		t.Fatalf("migration not disclosed: %v", w.UI.Calls)
 	}
-	if names := w.ShortcutNames(w.Users[0]); len(names) != 1 || !strings.HasPrefix(names[0], "Other|") {
+	if names := w.ShortcutNames(w.Users[1]); len(names) != 1 || !strings.HasPrefix(names[0], "Other|") {
 		t.Fatalf("user A shortcuts %v", names)
 	}
 	if testenv.Exists(filepath.Join(cfgA, "grid", migrate.OldArtPrefix+"p.png")) {
@@ -168,7 +166,7 @@ func TestInstallMigratesOld(t *testing.T) {
 	if testenv.Exists(filepath.Join(w.Game.ModdedDir, "CInstaller.exe")) || testenv.Exists(filepath.Join(w.Game.ModdedDir, migrate.OldConfig)) {
 		t.Fatal("old folder not rebuilt")
 	}
-	if len(w.ShortcutNames(w.Users[1])) != 1 {
+	if len(w.ShortcutNames(w.Users[0])) != 1 {
 		t.Fatal("new shortcut missing")
 	}
 }

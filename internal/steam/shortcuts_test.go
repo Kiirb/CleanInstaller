@@ -88,7 +88,7 @@ func TestLoadShortcutsMissingFile(t *testing.T) { // Review Focus 4
 	if err := WriteArtwork(cfg, id, assets.Steam); err != nil {
 		t.Fatal(err)
 	}
-	for _, f := range []string{"shortcuts.vdf", filepath.Join("grid", itoa(id)+"p.png"), filepath.Join("grid", itoa(id)+"_hero.png"),
+	for _, f := range []string{"shortcuts.vdf", filepath.Join("grid", itoa(id)+"p.png"), filepath.Join("grid", itoa(id)+"_hero.webp"),
 		filepath.Join("grid", itoa(id)+"_logo.png"), filepath.Join("grid", itoa(id)+"_icon.png"), filepath.Join("grid", itoa(id)+".json")} {
 		if _, err := os.Stat(filepath.Join(cfg, f)); err != nil {
 			t.Errorf("missing %s", f)
@@ -165,7 +165,7 @@ func TestSyncArtworkRewritesOnlyChanged(t *testing.T) {
 	icon := IconPath(cfg, 7)
 	want, _ := os.ReadFile(icon)
 	_ = os.WriteFile(icon, []byte("old image"), 0o644)
-	_ = os.Remove(filepath.Join(cfg, "grid", "7_hero.png"))
+	_ = os.Remove(filepath.Join(cfg, "grid", "7_hero.webp"))
 
 	changed, err := SyncArtwork(cfg, 7, assets.Steam)
 	if err != nil || changed != 2 {
@@ -174,7 +174,7 @@ func TestSyncArtworkRewritesOnlyChanged(t *testing.T) {
 	if got, _ := os.ReadFile(icon); !bytes.Equal(got, want) {
 		t.Fatal("icon not refreshed")
 	}
-	if _, err := os.Stat(filepath.Join(cfg, "grid", "7_hero.png")); err != nil {
+	if _, err := os.Stat(filepath.Join(cfg, "grid", "7_hero.webp")); err != nil {
 		t.Fatal("missing hero not restored")
 	}
 	if changed, err := SyncArtwork(cfg, 7, assets.Steam); err != nil || changed != 0 {
@@ -190,5 +190,20 @@ func TestOurShortcutAppIDs(t *testing.T) {
 	ids := OurShortcutAppIDs(root, `C:\d\CleanInstaller.exe`, `C:\d`)
 	if len(ids) != 1 || ids[0] != id {
 		t.Fatalf("ids %v want %d", ids, id)
+	}
+}
+
+func TestSyncArtworkRemovesLegacyStillHero(t *testing.T) {
+	cfg := t.TempDir()
+	if err := WriteArtwork(cfg, 7, assets.Steam); err != nil {
+		t.Fatal(err)
+	}
+	legacy := filepath.Join(cfg, "grid", "7_hero.png")
+	_ = os.WriteFile(legacy, []byte("still"), 0o644)
+	if _, err := SyncArtwork(cfg, 7, assets.Steam); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(legacy); err == nil {
+		t.Fatal("legacy still hero kept")
 	}
 }

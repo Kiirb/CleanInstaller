@@ -128,10 +128,7 @@ func Run(ctx context.Context, d Deps) (Outcome, error) {
 		repair = true
 	}
 
-	user, ok := chooseUser(d.UI, users)
-	if !ok {
-		return Cancelled, nil
-	}
+	user := activeUser(users)
 	if !repair {
 		body := "Das passiert jetzt:\n" +
 			"• Erstellt den Ordner „Among Us Modded“ neben deinem Among Us (dein normales Among Us bleibt unverändert)\n" +
@@ -148,7 +145,7 @@ func Run(ctx context.Context, d Deps) (Outcome, error) {
 	}
 
 	// Ask about Steam before the long sync, not minutes later.
-	ok, err = closeSteam(ctx, d, root)
+	ok, err := closeSteam(ctx, d, root)
 	if err != nil || !ok {
 		return Cancelled, err
 	}
@@ -240,19 +237,14 @@ func runSync(ctx context.Context, d Deps, g *steam.Game, m *manifest.Manifest, d
 	return nil
 }
 
-func chooseUser(u ui.UI, users []steam.User) (steam.User, bool) {
-	if len(users) == 1 {
-		return users[0], true
+// activeUser returns the account Steam last logged in with.
+func activeUser(users []steam.User) steam.User {
+	for _, u := range users {
+		if u.MostRecent {
+			return u
+		}
 	}
-	names := make([]string, len(users))
-	for i, us := range users {
-		names[i] = us.PersonaName
-	}
-	i, ok := u.Choose("Steam-Konto wählen", "Für welches Steam-Konto soll der Eintrag „Among Us Modded“ angelegt werden?", names)
-	if !ok || i < 0 || i >= len(users) {
-		return steam.User{}, false
-	}
-	return users[i], true
+	return users[0]
 }
 
 // closeSteam asks to close Steam if it runs. ok=false means the user declined.

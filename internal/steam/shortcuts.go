@@ -160,10 +160,20 @@ func copyFile(src, dst string) error {
 
 var artFiles = []struct{ src, suffix string }{
 	{"steam/grid.png", "p.png"},
-	{"steam/hero.png", "_hero.png"},
+	{"steam/hero.webp", "_hero.webp"},
 	{"steam/logo.png", "_logo.png"},
 	{"steam/icon.png", "_icon.png"},
 	{"steam/logo.json", ".json"},
+}
+
+// legacyArtSuffixes are files earlier versions wrote. They are removed so a
+// stale still image does not shadow the current artwork.
+var legacyArtSuffixes = []string{"_hero.png"}
+
+func removeLegacyArt(grid string, appID uint32) {
+	for _, s := range legacyArtSuffixes {
+		_ = os.Remove(filepath.Join(grid, itoa(appID)+s))
+	}
 }
 
 // WriteArtwork writes the custom library images for appID.
@@ -193,6 +203,7 @@ func SyncArtwork(userConfigDir string, appID uint32, art fs.FS) (int, error) {
 		return 0, err
 	}
 	written := 0
+	removeLegacyArt(grid, appID)
 	for _, a := range artFiles {
 		want, err := fs.ReadFile(art, a.src)
 		if err != nil {
@@ -232,6 +243,9 @@ func IconPath(userConfigDir string, appID uint32) string {
 
 // RemoveArtwork deletes the five artwork files named with prefix.
 func RemoveArtwork(userConfigDir, prefix string) error {
+	for _, s := range legacyArtSuffixes {
+		_ = os.Remove(filepath.Join(userConfigDir, "grid", prefix+s))
+	}
 	for _, a := range artFiles {
 		err := os.Remove(filepath.Join(userConfigDir, "grid", prefix+a.suffix))
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {

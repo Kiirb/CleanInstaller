@@ -9,7 +9,7 @@ Run on a clean Windows 11 PC (or VM) with Steam and Among Us installed. Keep the
 - [ ] **Game update:** after Steam updates Among Us, the next launch rebuilds `Among Us Modded`. `BepInEx\config` settings are kept.
 - [ ] **Offline launch:** disconnect the network, start from Steam. The game starts with what's installed.
 - [ ] **Launch while the game is running:** press Play again. Nothing breaks and no second game starts.
-- [ ] **Multiple Steam accounts:** the installer asks which account. The shortcut appears only for that account.
+- [ ] **Multiple Steam accounts:** no account picker; the shortcut appears only for the account Steam last logged in with.
 - [ ] **Steam running during install:** the installer asks to close Steam. After "Steam starten", the new entry is there.
 - [ ] **Uninstall:** removes the Steam entry, `Among Us Modded` and `%LOCALAPPDATA%\CleanInstaller` (except logs). Vanilla Among Us still works.
 - [ ] **Joke text:** set `fun.jokeText: true` in `manifest.json`, wait ~5 min, and run the installer. The status lines are jokes and the bar is accurate. The launcher stays normal.
