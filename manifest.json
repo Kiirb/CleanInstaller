@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-16T21:28:35.188491138Z",
+  "generatedAt": "2026-12-17T18:23:50.260260456Z",
   "launcher": {
     "version": "0.1.0",
     "tag": "v0.1.0",
@@ -13,8 +13,8 @@
     "tag": "1.7.9-beta2",
     "fileName": "TouMira.v1.7.9-beta2-x64-Steam-Epic-MsStore.zip",
     "url": "https://github.com/AU-Avengers/TOU-Mira/releases/download/1.7.9-beta2/TouMira.v1.7.9-beta2-x64-Steam-Epic-MsStore.zip",
-    "sha256": "ac0b2a626b75d7650b13746e0065f57a01f26468630d8b6734603a1b9e9be67f",
-    "size": 84696384
+    "sha256": "1411c2e08d899808fb138758de0ced6bfb0441bab7ba02bfdba2bf640e21fc72",
+    "size": 84696558
   },
   "plugins": [
     {
