@@ -108,6 +108,11 @@ func LoadShortcuts(userConfigDir string) (*vdf.BNode, error) {
 		return nil, err
 	}
 	defer f.Close()
+	if st, err := f.Stat(); err == nil && st.Size() == 0 {
+		root := &vdf.BNode{Type: vdf.TypeMap} // Steam can leave a 0-byte file behind
+		shortcutsNode(root)
+		return root, nil
+	}
 	root, err := vdf.ReadBinary(f)
 	if err != nil {
 		return nil, fmt.Errorf("shortcuts.vdf: %w", err)

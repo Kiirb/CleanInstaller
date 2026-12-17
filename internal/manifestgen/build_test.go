@@ -223,3 +223,21 @@ func TestBuildRemovedPluginIsChange(t *testing.T) {
 		t.Fatalf("changes %v", res.Changes)
 	}
 }
+
+func TestReplacedAssetSameTagIsRehashed(t *testing.T) {
+	for name, mut := range map[string]func(a *ghrel.ReleaseAsset){
+		"size":   func(a *ghrel.ReleaseAsset) { a.Size = 43 },
+		"digest": func(a *ghrel.ReleaseAsset) { a.Digest = "sha256:" + sha2x },
+	} {
+		t.Run(name, func(t *testing.T) {
+			r := baseResolver()
+			first := build(t, nil, r, &fakeHasher{sha: sha1x})
+			mut(&r.releases["n/reactor"].Assets[0])
+			h := &fakeHasher{sha: sha2x}
+			res := build(t, first.Manifest, r, h)
+			if len(h.calls) != 1 || res.Manifest.Plugins[0].SHA256 != sha2x {
+				t.Fatalf("not rehashed: calls=%v sha=%s", h.calls, res.Manifest.Plugins[0].SHA256)
+			}
+		})
+	}
+}

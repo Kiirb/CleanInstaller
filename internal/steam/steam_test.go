@@ -102,3 +102,14 @@ func TestUsersFiltersMissingUserdata(t *testing.T) {
 		t.Fatalf("%v %+v", err, us)
 	}
 }
+
+func TestLoadShortcutsEmptyFile(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "shortcuts.vdf"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	root, err := LoadShortcuts(dir)
+	if err != nil || root.Child("shortcuts") == nil {
+		t.Fatalf("%v", err)
+	}
+}

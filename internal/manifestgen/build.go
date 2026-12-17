@@ -125,7 +125,10 @@ func resolveOne(ctx context.Context, s manifest.Source, prev manifest.Asset, r R
 	if err != nil {
 		return prev, "", err
 	}
-	if !prev.Empty() && prev.Tag == rel.TagName && prev.URL == ra.BrowserDownloadURL {
+	// GitHub lets authors replace an asset under the same tag and URL, so a
+	// matching tag/URL is not enough: size and (when given) digest must match too.
+	if !prev.Empty() && prev.Tag == rel.TagName && prev.URL == ra.BrowserDownloadURL &&
+		prev.Size == ra.Size && digestMatches(prev.SHA256, ra.Digest) {
 		return prev, "", nil
 	}
 	sum, size, err := h.Hash(ctx, ra.BrowserDownloadURL)
@@ -175,4 +178,10 @@ func (hh HTTPHasher) Hash(ctx context.Context, url string) (string, int64, error
 		return "", 0, err
 	}
 	return hex.EncodeToString(sum.Sum(nil)), n, nil
+}
+
+// digestMatches is true if GitHub reports no digest or the same SHA-256.
+func digestMatches(have, digest string) bool {
+	d, ok := strings.CutPrefix(digest, "sha256:")
+	return !ok || strings.EqualFold(d, have)
 }
