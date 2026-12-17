@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T19:40:34.094501929Z",
+  "generatedAt": "2026-12-17T19:53:43.770666272Z",
   "launcher": {
-    "version": "0.1.1",
-    "tag": "v0.1.1",
+    "version": "0.1.2",
+    "tag": "v0.1.2",
     "fileName": "CleanInstaller.exe",
-    "url": "https://github.com/Kiirb/CleanInstaller/releases/download/v0.1.1/CleanInstaller.exe",
-    "sha256": "21fa6d31bb7603669e339ddad40bbed465758efb9f0d0a75c6067a76280417b5",
-    "size": 24596992
+    "url": "https://github.com/Kiirb/CleanInstaller/releases/download/v0.1.2/CleanInstaller.exe",
+    "sha256": "01633e74d0cca0d39e5d30df2b612a9a65c53610baeb125787922f18a867f63b",
+    "size": 33636352
   },
   "modpack": {
     "tag": "1.7.9-beta2",
