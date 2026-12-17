@@ -60,7 +60,7 @@ The workflow never changes the `fun` block.
 
 ### Releasing
 
-Push a tag `vX.Y.Z`. The **Release** workflow builds `CleanInstaller.exe` and publishes it. The manifest workflow then picks it up as the new `launcher` entry, and installed launchers update themselves on their next start.
+Push a tag `vX.Y.Z`. The **Release** workflow builds `CleanInstaller.exe` and publishes it. The manifest workflow runs as soon as the release is built and picks it up as the new `launcher` entry, and installed launchers update themselves on their next start.
 
 The manifest workflow fails on the `launcher` entry until the first release exists. That's expected.
 
