@@ -59,12 +59,17 @@ func Run(ctx context.Context, d Deps, currentVersion string) error {
 	release := func() { once.Do(rel) }
 	defer release()
 
-	st, err = update(ctx, d, dataDir, st, currentVersion, release)
-	if errors.Is(err, errRestarted) {
-		return nil
-	}
-	if err != nil {
-		return err
+	// Testing aid: CLEANINSTALLER_NO_UPDATE=1 skips self-update and sync.
+	if os.Getenv("CLEANINSTALLER_NO_UPDATE") != "" {
+		d.Log.Info("updates disabled by CLEANINSTALLER_NO_UPDATE")
+	} else {
+		st, err = update(ctx, d, dataDir, st, currentVersion, release)
+		if errors.Is(err, errRestarted) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
 	}
 
 	// The folder may have moved during the sync (Steam library change).
@@ -74,6 +79,11 @@ func Run(ctx context.Context, d Deps, currentVersion string) error {
 	}
 	refreshArtwork(d, dataDir)
 	d.UI.Close()
+	// Started from a Steam shortcut we inherit SteamAppId/SteamGameId of the
+	// shortcut, and Steamworks prefers those over steam_appid.txt: the game
+	// then fails with SteamworksAuthFail. Point them at the real game.
+	os.Setenv("SteamAppId", steam.AppID)
+	os.Setenv("SteamGameId", steam.AppID)
 	proc, err := d.P.StartProcess(gameExe, st.ModdedDir)
 	if err != nil {
 		return apperr.New("Among Us Modded konnte nicht gestartet werden.", err)
