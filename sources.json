@@ -43,7 +43,7 @@
     {
       "id": "TownOfUsMiraDivaniModsAddOn",
       "repo": "DivaniNL/TownOfUsMiraDivaniModsAddOn",
-      "assetPattern": ".dll"
+      "assetPattern": "DivaniMods-Windows.dll"
     },
     {
       "id": "Perfect-Comms",
