@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T19:53:43.770666272Z",
+  "generatedAt": "2026-12-19T23:40:24.771677969Z",
   "launcher": {
     "version": "0.1.2",
     "tag": "v0.1.2",
@@ -18,12 +18,12 @@
   },
   "plugins": [
     {
-      "tag": "1.7.9-beta2",
+      "tag": "1.8.0",
       "fileName": "TownOfUsMira.dll",
       "id": "TownOfUsMira",
-      "url": "https://github.com/AU-Avengers/TOU-Mira/releases/download/1.7.9-beta2/TownOfUsMira.dll",
-      "sha256": "a26b74bc3d64dcbc8355e79bed4d90b39b106496fc0eba10d5e2460b44cd3708",
-      "size": 27132928
+      "url": "https://github.com/AU-Avengers/TOU-Mira/releases/download/1.8.0/TownOfUsMira.dll",
+      "sha256": "47025b96c9a494fc081d457733e550177c35e7ce737a2269e8c8ae32c62a9689",
+      "size": 30332416
     },
     {
       "tag": "2.5.1",
