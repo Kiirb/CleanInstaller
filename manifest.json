@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T23:40:24.771677969Z",
+  "generatedAt": "2026-12-20T20:57:32.46658421Z",
   "launcher": {
     "version": "0.1.2",
     "tag": "v0.1.2",
@@ -66,12 +66,12 @@
       "size": 44544
     },
     {
-      "tag": "v1.5.1",
+      "tag": "v1.5.2",
       "fileName": "DivaniMods-Windows.dll",
       "id": "TownOfUsMiraDivaniModsAddOn",
-      "url": "https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/download/v1.5.1/DivaniMods-Windows.dll",
-      "sha256": "834da1bafbefdae6702b697920d09e38a63636dcf372465019051dc8bac56692",
-      "size": 23197696
+      "url": "https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/download/v1.5.2/DivaniMods-Windows.dll",
+      "sha256": "aec5fc9f9d4b5af5ba67993d5ee97f4294b417b0d4877308eaaad1521d19b128",
+      "size": 23223296
     },
     {
       "tag": "v4.1.13",
