@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T20:57:32.46658421Z",
+  "generatedAt": "2026-12-23T09:25:52.755242355Z",
   "launcher": {
     "version": "0.1.2",
     "tag": "v0.1.2",
@@ -74,12 +74,12 @@
       "size": 23223296
     },
     {
-      "tag": "v4.1.13",
+      "tag": "v4.2.0",
       "fileName": "PerfectComms.dll",
       "id": "Perfect-Comms",
-      "url": "https://github.com/artriy/Perfect-Comms/releases/download/v4.1.13/PerfectComms.dll",
-      "sha256": "59d84e1db04315089a1dbd8b291c15e227343f3b780a38f8a859a659a7e3a0df",
-      "size": 52457984
+      "url": "https://github.com/artriy/Perfect-Comms/releases/download/v4.2.0/PerfectComms.dll",
+      "sha256": "d8d4233b2c0c5e9d749ede71108038d6027d95605ac2b18051002e2b9a6e1126",
+      "size": 52508672
     }
   ],
   "remove": [],
